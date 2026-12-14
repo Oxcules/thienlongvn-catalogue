@@ -59,15 +59,17 @@
       </details>`;
   }
 
-  function renderNav(activeCountryId) {
+  function renderNav(activeCountryId, activePage) {
     return `
       <nav class="site-nav" aria-label="Điều hướng chính">
-        <a class="site-nav__home site-nav__logo" href="${url("index.html")}"${currentAttr(!activeCountryId)}
+        <a class="site-nav__home site-nav__logo" href="${url("index.html")}"${currentAttr(!activeCountryId && !activePage)}
            title="FlexOffice – về trang chủ">
           <img src="${url(LOGO_SRC)}" alt="FlexOffice" width="624" height="143"
                onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'site-nav__logo-text',textContent:'FlexOffice'}))">
         </a>
         ${renderMarketMenu(activeCountryId)}
+        <a class="site-nav__page" href="${url("posm.html")}"${currentAttr(activePage === "posm")}
+           title="Các loại kệ, khay, bảng thông tin tại điểm bán">POSM · Kệ trưng bày</a>
         <div class="pdf-actions">
           <a class="pdf-btn" href="${PDF.view}" target="_blank" rel="noopener"
              title="Mở catalogue trên Google Drive">
@@ -102,10 +104,11 @@
    * @param {string} options.title             tiêu đề H1 (text thuần)
    * @param {string} [options.metaHtml]        dòng mô tả (HTML đã escape)
    * @param {string} [options.activeCountryId] id nước đang xem
+   * @param {string} [options.activePage]      trang đặc biệt đang xem (VD: "posm")
    */
-  function render(target, { title, metaHtml = "", activeCountryId = "" }) {
+  function render(target, { title, metaHtml = "", activeCountryId = "", activePage = "" }) {
     target.innerHTML = `
-      ${renderNav(activeCountryId)}
+      ${renderNav(activeCountryId, activePage)}
       <h1>${escapeHtml(title)}</h1>
       <div class="meta">${metaHtml}</div>`;
     bindMarketMenu(target);
