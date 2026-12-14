@@ -12,3 +12,4 @@
 - image: tôi sẽ cố gắng nhất có thể để có thể cắt hình, chụp hình theo từng mã khác nhau để bạn có thể tiết kiệm nhiều thời gian nhất có thể để link vào file
 
 - Khi update có thay đổi cấu trúc thì sẽ phải update vào file [_structed.md] với việc update thêm các action lại sao cho ngắn gọn dễ hiểu cho lần sau bạn làm việc tốt hơn
+

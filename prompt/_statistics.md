@@ -1,75 +1,76 @@
-# VAI TRÒ
-Bạn là front-end developer. Mở rộng site catalogue tĩnh trên GitHub Pages (HTML + CSS + JS thuần):
+# TRANG CHI TIẾT THỊ TRƯỜNG – STATISTICS
+
+Site catalogue tĩnh trên GitHub Pages (HTML + CSS + JS thuần):
 https://derekdangsg.github.io/thienlongvn-catalogue/index.html
+Trang mẫu đã làm: `market/asean/cambodia.html`. Cấu trúc chung xem `prompt/_structured.md`.
 
-## Bối cảnh site hiện có  (← DÁN VÀO ĐÂY: cấu trúc thư mục, màu, font, logo, các file market/*.md)
-Giữ nguyên nhận diện & menu cũ, chỉ thêm trang thị trường.
+## MỤC TIÊU
+Người ngoài (nhà phân phối, đại lý, khách hàng) mở link là thấy: thị trường bán gì, sản phẩm nào
+được ưa chuộng nhất, dải sản phẩm đa dạng ra sao. Giọng điệu: giới thiệu – tự tin – gọn.
 
-# MỤC TIÊU
-Người ngoài (nhà phân phối, đại lý, khách hàng) mở link là thấy:
-thị trường này bán những gì, sản phẩm nào được ưa chuộng nhất, dải sản phẩm đa dạng ra sao.
-Giọng điệu: giới thiệu – tự tin – gọn. KHÔNG hiển thị thông tin nội bộ.
+## LUẬT BẮT BUỘC
+1. **1 Product Code = 1 sản phẩm = 1 card.** Màu KHÔNG tách thành mã riêng, KHÔNG cộng vào số đếm sản phẩm.
+   Màu hiện thành ô vuông nhỏ dưới card, rê chuột hiện tên màu.
+   Mã có hậu tố quy cách, ví dụ `FO-058 (CUP50)`, gộp vào `FO-058`.
+2. **Thứ hạng Top 10** đánh nhỏ ở góc ảnh: `1st` `2nd` `3rd` (vàng / bạc / đồng), `#4` … `#10` (nhãn xám nhỏ).
+3. **KHÔNG hiển thị**: mã SAP, giá DAF/giá nhập, tồn kho, số lượng / doanh số tuyệt đối (USD, unit),
+   mã Stop / Release stock, cảnh báo hay lỗi dữ liệu. Chỉ dùng **% và thứ hạng**.
+4. File Excel nội bộ **không lên repo** (`.gitignore` đã chặn `database/` và `*.xlsx`). Chỉ commit `data/<nước>.json`.
+5. **Sản phẩm chia cột theo BU** giống trang catalogue. Mã chưa có trong catalogue: BU suy ra từ ngành hàng
+   (`bu` trong `product-categories.js`), WACO/POSCO → COLORING.
+6. Giữ cách chia file như trang catalogue: HTML là khung rỗng, mỗi tính năng 1 file trong `js/features/`,
+   `js/pages/market-detail.js` chỉ ghép các phần. Không dồn logic vào 1 file lớn.
 
-## KHÔNG được hiển thị
-Mã SAP, giá DAF/giá nhập, tồn kho, doanh số tuyệt đối (USD/unit), sản phẩm Stop / Release stock,
-mọi cảnh báo hay lỗi dữ liệu.
+## NGUỒN DỮ LIỆU
+`database/<nước>_product_code_2026.xlsx`, sheet **"Product Code"**, đã gom sẵn 1 dòng = 1 mã. Cột dùng tới (tìm theo tiêu đề dòng 1):
 
-# CẤU TRÚC
-/index.html              ← chọn thị trường (card mỗi nước: cờ, số dòng sản phẩm, 3 sản phẩm nổi bật)
-/market.html?c=<country> ← template dùng chung
-/market/<country>.md     ← giới thiệu thị trường (render bằng marked.js)
-/data/markets.json       ← [{id, name, flag, intro}]
-/data/<country>.json     ← dữ liệu CÔNG KHAI đã lọc (schema bên dưới)
-/js/ /css/ /img/products/<productCode>.jpg
+| Cột | Tiêu đề | Dùng để |
+|---|---|---|
+| B | Product Code | Khoá sản phẩm |
+| C | Nhóm | BPEN, BGEL, PM, HL, WB, FILE, SKUL, CAL – có thể trống (mã New) |
+| D | NOTE | Maintain / New / Stop / Release stock |
+| G | Các màu | "Blue, Red, Black" · "(không màu)" = 1 mẫu |
+| L | Doanh số 2026 (USD) | Chỉ để tính % + thứ hạng, **không xuất ra** |
 
-# DỮ LIỆU CÔNG KHAI – /data/<country>.json
+Các cột khác (SAP, số lượng, % …) bỏ qua.
+
+## LUỒNG CẬP NHẬT (không backend)
+1. Mở `tools/build-data.html` qua web server (không link từ menu) → nhập mã nước → chọn file Excel.
+2. SheetJS đọc file **trong trình duyệt** → bỏ Stop/Release → gộp theo mã → xếp theo doanh số →
+   Pareto: các mã đầu tiên cộng dồn tới 80% = `bestseller`; mã New có bán ngoài nhóm đó = `new`.
+3. Tải `<nước>.json` → đặt vào `data/` → commit.
+
+## SCHEMA `data/<nước>.json`
+```json
 {
-  "country":"cambodia", "updated":"2026-12",
-  "products":[
-    {"productCode":"FO-047","name":"Ball Point Pen","group":"BPEN",
-     "colors":["Blue","Red","Black"],"packing":"40 pcs/box · 960 pcs/carton",
-     "isNew":false,"rank":1,"badge":"bestseller"}
+  "country": "cambodia", "updated": "2026-12", "rankBy": "revenue",
+  "products": [
+    { "productCode": "FO-047", "group": "BPEN", "colors": ["Blue", "Red", "Black"],
+      "isNew": false, "rank": 1, "share": 0.2929, "badge": "bestseller" },
+    { "productCode": "FO-011", "group": "BPEN", "colors": ["Black", "Blue", "Red"],
+      "isNew": false, "rank": null, "share": 0, "badge": null }
   ],
-  "groupShare":{"BPEN":0.62,"BGEL":0.18,"PM":0.11,"HL":0.03,"...":0},
-  "highlights":["Top 4 dòng bút bi được chọn nhiều nhất thị trường","..."]
+  "highlights": []
 }
-- rank / badge / groupShare đã được tính sẵn từ dữ liệu nội bộ (quy tắc 80/20):
-  nhóm sản phẩm tạo 80% doanh số → badge "bestseller"; mã New có bán → badge "new".
-- Chỉ lưu tỷ lệ % và thứ hạng, không lưu số tuyệt đối.
+```
+- `rank` = null: mã đang phân phối nhưng chưa có bán → vẫn hiện, xếp sau.
+- `highlights` rỗng → trang tự sinh 3 câu (Top 3, số sản phẩm chủ lực, số sản phẩm mới). Điền tay để thay.
+- Ngành hàng, tên hiển thị, ảnh, trang catalogue **không lưu trong JSON** – trang tự lấy từ `js/data/catalogue.js`
+  và `js/data/product-categories.js`.
 
-# BỐ CỤC market.html
-## 1. HERO – "Thế mạnh tại <Thị trường>"
-- Ảnh/cờ, 1 đoạn giới thiệu từ .md.
-- 3–4 điểm nhấn dạng con số đẹp: "50+ dòng sản phẩm", "8 ngành hàng", "120+ màu & mẫu", "x sản phẩm mới 2026".
-- highlights[] hiển thị thành 3 câu ngắn.
+## BỐ CỤC TRANG (đã làm)
+| Phần | File | Nội dung |
+|---|---|---|
+| HERO | `js/features/market-hero.js` | "Thế mạnh tại <nước>", đoạn giới thiệu từ `<nước>.md`, 3 câu điểm nhấn, 4 con số: số mã · số ngành hàng · sản phẩm mới 2026 · % Top 10 |
+| SẢN PHẨM | `js/features/product-grid.js` | **Chia cột theo BU** như board trang chủ (thứ tự + màu từ `business-units.js`, trong cột xếp theo thứ hạng; điện thoại xếp dọc). Tab ngành hàng, nút Best Seller / Mới 2026, ô tìm mã; card: ảnh, thứ hạng, ribbon, mã, tên, ô màu |
+| CHI TIẾT | `js/features/product-modal.js` | Ảnh lớn, ngành hàng, màu, trang catalogue, nút liên hệ (mailto / Zalo khai báo trong `markets.js`) |
+| THỐNG KÊ | `js/features/market-charts.js` | Top 10 theo % (bar ngang, nhãn trực tiếp, không trục số) · Donut cơ cấu ngành hàng · Bar số mã theo ngành hàng |
 
-## 2. PRODUCT
-- Lưới card theo productCode: ảnh, tên, chip màu có sẵn, quy cách đóng gói.
-- Highlight CSS cho nhóm TOP (theo badge):
-  .is-bestseller → viền màu thương hiệu + ribbon "Best Seller" + đưa lên đầu danh sách;
-  .is-new → ribbon "New 2026".
-- Bộ lọc theo ngành hàng (tab), tìm kiếm, lọc "Best Seller" / "Mới".
-- Nút [Xem chi tiết] → modal: ảnh lớn, màu, quy cách, nút [Liên hệ đặt hàng] (mailto/Zalo).
+Ngành hàng công khai (8, màu cố định theo ngành, không theo thứ hạng) – `js/data/product-categories.js`:
+Ballpoint pens · Gel pens · Permanent markers · Highlighters · Whiteboard markers · Files & folders · School & art · Office supplies.
 
-## 3. STATISTICS – "Sản phẩm được ưa chuộng"
-- PARETO (trình bày thân thiện): bar ngang Top 10 sản phẩm theo % đóng góp, không trục số tuyệt đối,
-  chú thích "Top 10 sản phẩm chiếm ~85% lựa chọn của khách hàng".
-- DONUT: cơ cấu theo ngành hàng (groupShare).
-- BAR: số lượng sản phẩm theo ngành hàng hoặc số màu theo dòng (thể hiện độ đa dạng).
-- Mọi biểu đồ chỉ dùng % hoặc số đếm sản phẩm; tooltip không lộ số liệu nội bộ.
-
-# CẬP NHẬT DỮ LIỆU (không CRUD, không backend)
-- File Excel nội bộ KHÔNG đưa lên repo (GitHub Pages là công khai).
-- Viết thêm 1 trang tool riêng /tools/build-data.html (không link từ menu):
-  chọn file Weekly Report .xlsx → SheetJS đọc sheet "INVENTORY 2026" trên trình duyệt →
-  bỏ dòng Stop/Release stock → gom theo productCode → tính Pareto → xuất <country>.json công khai
-  để tôi commit. Dữ liệu chỉ xử lý trong trình duyệt, không gửi đi đâu.
-  (Mapping cột: Product code = cột G, Code nhóm = cột B, Ink = cột O, NOTE = cột D,
-   các cột "Selling-out in <Tháng> 2026 (Unit)" tìm theo tiêu đề dòng 2.)
-
-# KỸ THUẬT
-Chart.js + SheetJS + marked.js qua cdn.jsdelivr.net. Đường dẫn tương đối (subpath /thienlongvn-catalogue/).
-Responsive, ảnh lazy-load, có print CSS để xuất PDF catalogue.
-
-# ĐẦU RA
-Code đầy đủ từng file + data/cambodia.json mẫu + README (thêm thị trường, cập nhật dữ liệu).
+## VIỆC CÓ THỂ LÀM TIẾP
+- Chuyển các nước còn lại (Myanmar, Lào, Thái Lan, Indonesia) sang trang chi tiết: chỉ cần Excel → JSON + copy `cambodia.html`.
+- Trang chủ: card mỗi nước (cờ, số mã, 3 sản phẩm nổi bật) đọc từ `data/<nước>.json`.
+- Thêm ảnh cắt cho mã chưa có ảnh (đang hiện ô xám ghi mã): CP-05, FO-072, FO-GELB017, FO-PM09, FLEX-*, BP-*, FO-BKT04x, IK COPY PAPER…
+- Bổ sung quy cách đóng gói (`packing`) khi có nguồn dữ liệu.

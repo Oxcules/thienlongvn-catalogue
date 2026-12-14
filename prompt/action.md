@@ -15,4 +15,6 @@ Viết code hiệu quả và đúng quy tắc:
 - tại trang INDEX, cắt Header, Footer ra thành 2 phần riêng để tái sử dụng, các JS, CSS tách ra viết riêng biệt,...
 
 
+- PDF: https://drive.google.com/file/d/1yv-2VAnHjqjPGRV9dSrzcg8e7HobWzG3/view?usp=sharing
+
 
