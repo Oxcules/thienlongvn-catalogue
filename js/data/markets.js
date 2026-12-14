@@ -15,8 +15,10 @@ TL.MARKETS = [
     countries: [
       { id: "myanmar", name: "Myanmar" },
       { id: "laos", name: "Lào" },
-      { id: "cambodia", name: "Campuchia" },
+      // contact: điền email / số Zalo để hiện nút [Liên hệ đặt hàng] trong khung chi tiết sản phẩm (để trống = ẩn nút)
+      { id: "cambodia", name: "Campuchia", contact: { email: "", zalo: "" } },
       { id: "thailand", name: "Thái Lan" },
+      { id: "indonesia", name: "Indonesia"} 
     ],
   },
 ];
