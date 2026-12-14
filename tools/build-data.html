@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Tạo dữ liệu thị trường (nội bộ)</title>
+    <link rel="stylesheet" href="../css/base.css" />
+    <style>
+      body { max-width: 760px; margin: 0 auto; padding: 24px 18px; font-size: 14px; line-height: 1.6; }
+      label { display: block; margin-top: 12px; font-weight: bold; }
+      input, button { font: inherit; padding: 6px 10px; }
+      button { margin-top: 16px; background: #0055a5; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+      button:disabled { opacity: 0.5; cursor: default; }
+      pre { background: var(--bg); padding: 10px; border-radius: 8px; max-height: 320px; overflow: auto; font-size: 12px; }
+      .note { color: var(--mute); }
+    </style>
+  </head>
+  <!-- Trang công cụ – KHÔNG link từ menu. File Excel chỉ đọc trong trình duyệt, không gửi đi đâu. -->
+  <body>
+    <h1>Tạo dữ liệu thị trường</h1>
+    <p class="note">
+      Chọn file Excel <b>Product Code</b> của 1 nước (ví dụ <code>database/cambodia_product_code_2026.xlsx</code>).
+      Trang tự bỏ mã Stop / Release stock, gộp theo Product Code, xếp hạng theo doanh số (Pareto 80/20)
+      rồi xuất <code>&lt;nước&gt;.json</code> chỉ chứa % và thứ hạng. Đặt file tải về vào thư mục <code>data/</code> rồi commit.
+    </p>
+
+    <label>Mã nước (trùng id trong js/data/markets.js)<br /><input id="country" value="cambodia" /></label>
+    <label>Tháng cập nhật<br /><input id="updated" type="month" /></label>
+    <label>File Excel<br /><input id="file" type="file" accept=".xlsx,.xls" /></label>
+    <button id="download" type="button" disabled>Tải file JSON</button>
+
+    <h2>Kết quả</h2>
+    <pre id="log">Chưa có file.</pre>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="build-data.js"></script>
+  </body>
+</html>
