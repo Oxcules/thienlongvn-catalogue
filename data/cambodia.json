@@ -1,0 +1,1088 @@
+{
+    "country":  "cambodia",
+    "updated":  "2026-12",
+    "rankBy":  "revenue",
+    "products":  [
+                     {
+                         "productCode":  "FO-047",
+                         "group":  "BPEN",
+                         "colors":  [
+                                        "Blue",
+                                        "Red",
+                                        "Black"
+                                    ],
+                         "isNew":  false,
+                         "rank":  1,
+                         "share":  0.2929,
+                         "badge":  "bestseller"
+                     },
+                     {
+                         "productCode":  "FO-031",
+                         "group":  "BPEN",
+                         "colors":  [
+                                        "Blue",
+                                        "Red",
+                                        "Black"
+                                    ],
+                         "isNew":  false,
+                         "rank":  2,
+                         "share":  0.1822,
+                         "badge":  "bestseller"
+                     },
+                     {
+                         "productCode":  "FO-GELB012",
+                         "group":  "BGEL",
+                         "colors":  [
+                                        "Blue",
+                                        "Red",
+                                        "Black"
+                                    ],
+                         "isNew":  false,
+                         "rank":  3,
+                         "share":  0.1134,
+                         "badge":  "bestseller"
+                     },
+                     {
+                         "productCode":  "FO-PM07",
+                         "group":  "PM",
+                         "colors":  [
+                                        "Blue",
+                                        "Red",
+                                        "Black",
+                                        "Green"
+                                    ],
+                         "isNew":  false,
+                         "rank":  4,
+                         "share":  0.1065,
+                         "badge":  "bestseller"
+                     },
+                     {
+                         "productCode":  "FO-018",
+                         "group":  "BPEN",
+                         "colors":  [
+                                        "Blue",
+                                        "Red"
+                                    ],
+                         "isNew":  false,
+                         "rank":  5,
+                         "share":  0.0397,
+                         "badge":  "bestseller"
+                     },
+                     {
+                         "productCode":  "FO-GELB03",
+                         "group":  "BGEL",
+                         "colors":  [
+                                        "Blue",
+                                        "Red",
+                                        "Black"
+                                    ],
+                         "isNew":  false,
+                         "rank":  6,
+                         "share":  0.0386,
+                         "badge":  "bestseller"
+                     },
+                     {
+                         "productCode":  "FO-09",
+                         "group":  "BPEN",
+                         "colors":  [
+                                        "Blue",
+                                        "Red"
+                                    ],
+                         "isNew":  false,
+                         "rank":  7,
+                         "share":  0.0285,
+                         "badge":  "bestseller"
+                     },
+                     {
+                         "productCode":  "FO-GP010",
+                         "group":  "",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  true,
+                         "rank":  8,
+                         "share":  0.0208,
+                         "badge":  "new"
+                     },
+                     {
+                         "productCode":  "FO-GELB019",
+                         "group":  "BGEL",
+                         "colors":  [
+                                        "Blue",
+                                        "Red"
+                                    ],
+                         "isNew":  false,
+                         "rank":  9,
+                         "share":  0.0136,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-052",
+                         "group":  "",
+                         "colors":  [
+                                        "Blue",
+                                        "Red"
+                                    ],
+                         "isNew":  false,
+                         "rank":  10,
+                         "share":  0.013,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "CP-05",
+                         "group":  "SKUL",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  false,
+                         "rank":  11,
+                         "share":  0.0128,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-072\u0026047",
+                         "group":  "",
+                         "colors":  [
+                                        "Blue",
+                                        "Red"
+                                    ],
+                         "isNew":  true,
+                         "rank":  12,
+                         "share":  0.0117,
+                         "badge":  "new"
+                     },
+                     {
+                         "productCode":  "FO-CP07",
+                         "group":  "SKUL",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  false,
+                         "rank":  13,
+                         "share":  0.0103,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-HL01",
+                         "group":  "HL",
+                         "colors":  [
+                                        "Blue",
+                                        "Green",
+                                        "Orange",
+                                        "Pink",
+                                        "Yellow",
+                                        "Red"
+                                    ],
+                         "isNew":  false,
+                         "rank":  14,
+                         "share":  0.0099,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-GEL068",
+                         "group":  "",
+                         "colors":  [
+                                        "Blue",
+                                        "Red",
+                                        "Black"
+                                    ],
+                         "isNew":  true,
+                         "rank":  15,
+                         "share":  0.0079,
+                         "badge":  "new"
+                     },
+                     {
+                         "productCode":  "FO-GELB017",
+                         "group":  "BGEL",
+                         "colors":  [
+                                        "Blue",
+                                        "Red",
+                                        "Black"
+                                    ],
+                         "isNew":  false,
+                         "rank":  16,
+                         "share":  0.0077,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-058",
+                         "group":  "",
+                         "colors":  [
+                                        "Blue",
+                                        "Red"
+                                    ],
+                         "isNew":  false,
+                         "rank":  17,
+                         "share":  0.0064,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-04",
+                         "group":  "BPEN",
+                         "colors":  [
+                                        "Blue",
+                                        "Red"
+                                    ],
+                         "isNew":  false,
+                         "rank":  18,
+                         "share":  0.0061,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-GELB08",
+                         "group":  "",
+                         "colors":  [
+                                        "Blue",
+                                        "Red",
+                                        "Black"
+                                    ],
+                         "isNew":  false,
+                         "rank":  19,
+                         "share":  0.006,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-PM026",
+                         "group":  "",
+                         "colors":  [
+                                        "Blue",
+                                        "Red",
+                                        "Black"
+                                    ],
+                         "isNew":  true,
+                         "rank":  20,
+                         "share":  0.0055,
+                         "badge":  "new"
+                     },
+                     {
+                         "productCode":  "C-B05",
+                         "group":  "SKUL",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  false,
+                         "rank":  21,
+                         "share":  0.0053,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-015",
+                         "group":  "BPEN",
+                         "colors":  [
+                                        "Blue",
+                                        "Red",
+                                        "Black"
+                                    ],
+                         "isNew":  false,
+                         "rank":  22,
+                         "share":  0.005,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-019",
+                         "group":  "BPEN",
+                         "colors":  [
+                                        "Blue",
+                                        "Red"
+                                    ],
+                         "isNew":  false,
+                         "rank":  23,
+                         "share":  0.0042,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-HL05",
+                         "group":  "HL",
+                         "colors":  [
+                                        "Blue",
+                                        "Green",
+                                        "Orange",
+                                        "Pink",
+                                        "Yellow",
+                                        "Mixed",
+                                        "Red"
+                                    ],
+                         "isNew":  false,
+                         "rank":  24,
+                         "share":  0.004,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-PM05",
+                         "group":  "PM",
+                         "colors":  [
+                                        "Blue",
+                                        "Red",
+                                        "Black"
+                                    ],
+                         "isNew":  false,
+                         "rank":  25,
+                         "share":  0.0038,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-072",
+                         "group":  "",
+                         "colors":  [
+                                        "Blue",
+                                        "Red",
+                                        "Black"
+                                    ],
+                         "isNew":  true,
+                         "rank":  26,
+                         "share":  0.0037,
+                         "badge":  "new"
+                     },
+                     {
+                         "productCode":  "FO-GELB09",
+                         "group":  "BGEL",
+                         "colors":  [
+                                        "Blue",
+                                        "Red"
+                                    ],
+                         "isNew":  false,
+                         "rank":  27,
+                         "share":  0.0037,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-PH01",
+                         "group":  "SKUL",
+                         "colors":  [
+                                        "Blue"
+                                    ],
+                         "isNew":  false,
+                         "rank":  28,
+                         "share":  0.0035,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-CBF04",
+                         "group":  "FILE",
+                         "colors":  [
+                                        "Blue",
+                                        "Pink",
+                                        "Green",
+                                        "Yellow"
+                                    ],
+                         "isNew":  false,
+                         "rank":  29,
+                         "share":  0.0033,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "WACO-05",
+                         "group":  "SKUL",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  false,
+                         "rank":  30,
+                         "share":  0.0031,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-PM09",
+                         "group":  "PM",
+                         "colors":  [
+                                        "Blue",
+                                        "Red",
+                                        "Black"
+                                    ],
+                         "isNew":  false,
+                         "rank":  31,
+                         "share":  0.0031,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-CBF05",
+                         "group":  "FILE",
+                         "colors":  [
+                                        "Pink",
+                                        "Blue",
+                                        "Yellow",
+                                        "Green"
+                                    ],
+                         "isNew":  false,
+                         "rank":  32,
+                         "share":  0.0026,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-WB02",
+                         "group":  "WB",
+                         "colors":  [
+                                        "Blue",
+                                        "Red",
+                                        "Black"
+                                    ],
+                         "isNew":  false,
+                         "rank":  33,
+                         "share":  0.0024,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-CH01",
+                         "group":  "FILE",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  false,
+                         "rank":  34,
+                         "share":  0.0023,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-E06",
+                         "group":  "",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  true,
+                         "rank":  35,
+                         "share":  0.0023,
+                         "badge":  "new"
+                     },
+                     {
+                         "productCode":  "FO-CP014",
+                         "group":  "",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  true,
+                         "rank":  36,
+                         "share":  0.002,
+                         "badge":  "new"
+                     },
+                     {
+                         "productCode":  "FO-WB012",
+                         "group":  "WB",
+                         "colors":  [
+                                        "Blue"
+                                    ],
+                         "isNew":  false,
+                         "rank":  37,
+                         "share":  0.0018,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "POSCO-02",
+                         "group":  "SKUL",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  false,
+                         "rank":  38,
+                         "share":  0.0017,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-WB018",
+                         "group":  "WB",
+                         "colors":  [
+                                        "Blue"
+                                    ],
+                         "isNew":  false,
+                         "rank":  39,
+                         "share":  0.0014,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "WACO-C06",
+                         "group":  "SKUL",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  false,
+                         "rank":  40,
+                         "share":  0.0008,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-BAA-LR03/2",
+                         "group":  "",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  true,
+                         "rank":  41,
+                         "share":  0.0007,
+                         "badge":  "new"
+                     },
+                     {
+                         "productCode":  "FLEX-GP005",
+                         "group":  "",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  true,
+                         "rank":  42,
+                         "share":  0.0007,
+                         "badge":  "new"
+                     },
+                     {
+                         "productCode":  "FO-HL017",
+                         "group":  "HL",
+                         "colors":  [
+                                        "Blue",
+                                        "Green",
+                                        "Orange",
+                                        "Pink",
+                                        "Yellow"
+                                    ],
+                         "isNew":  false,
+                         "rank":  43,
+                         "share":  0.0007,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "WACO-C019",
+                         "group":  "",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  true,
+                         "rank":  44,
+                         "share":  0.0007,
+                         "badge":  "new"
+                     },
+                     {
+                         "productCode":  "C-S04",
+                         "group":  "SKUL",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  false,
+                         "rank":  45,
+                         "share":  0.0006,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-CT006",
+                         "group":  "",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  true,
+                         "rank":  46,
+                         "share":  0.0006,
+                         "badge":  "new"
+                     },
+                     {
+                         "productCode":  "FO-PM06",
+                         "group":  "PM",
+                         "colors":  [
+                                        "Blue",
+                                        "Red",
+                                        "Black"
+                                    ],
+                         "isNew":  false,
+                         "rank":  47,
+                         "share":  0.0005,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FLEX-SC006",
+                         "group":  "",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  true,
+                         "rank":  48,
+                         "share":  0.0004,
+                         "badge":  "new"
+                     },
+                     {
+                         "productCode":  "FO-BAA-LR6/2",
+                         "group":  "",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  true,
+                         "rank":  49,
+                         "share":  0.0003,
+                         "badge":  "new"
+                     },
+                     {
+                         "productCode":  "FO-BAA-LR6/4",
+                         "group":  "",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  true,
+                         "rank":  50,
+                         "share":  0.0002,
+                         "badge":  "new"
+                     },
+                     {
+                         "productCode":  "FLEX-E005",
+                         "group":  "",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  true,
+                         "rank":  51,
+                         "share":  0.0002,
+                         "badge":  "new"
+                     },
+                     {
+                         "productCode":  "FLEX-SC005",
+                         "group":  "",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  true,
+                         "rank":  52,
+                         "share":  0.0002,
+                         "badge":  "new"
+                     },
+                     {
+                         "productCode":  "FO-BAA-LR03/4",
+                         "group":  "",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  true,
+                         "rank":  53,
+                         "share":  0.0002,
+                         "badge":  "new"
+                     },
+                     {
+                         "productCode":  "FLEX-GEL001",
+                         "group":  "",
+                         "colors":  [
+                                        "Blue",
+                                        "Black"
+                                    ],
+                         "isNew":  true,
+                         "rank":  54,
+                         "share":  0.0001,
+                         "badge":  "new"
+                     },
+                     {
+                         "productCode":  "FO-BAC-R03",
+                         "group":  "",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  true,
+                         "rank":  55,
+                         "share":  0.0001,
+                         "badge":  "new"
+                     },
+                     {
+                         "productCode":  "FLEX-SC003",
+                         "group":  "",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  true,
+                         "rank":  56,
+                         "share":  0.0001,
+                         "badge":  "new"
+                     },
+                     {
+                         "productCode":  "FO-BKT045",
+                         "group":  "",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  true,
+                         "rank":  57,
+                         "share":  0.0001,
+                         "badge":  "new"
+                     },
+                     {
+                         "productCode":  "FLEX-E003",
+                         "group":  "",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  true,
+                         "rank":  58,
+                         "share":  0,
+                         "badge":  "new"
+                     },
+                     {
+                         "productCode":  "FO-GELB025",
+                         "group":  "BGEL",
+                         "colors":  [
+                                        "Blue",
+                                        "Red",
+                                        "Black"
+                                    ],
+                         "isNew":  false,
+                         "rank":  59,
+                         "share":  0,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-CT003",
+                         "group":  "",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  true,
+                         "rank":  60,
+                         "share":  0,
+                         "badge":  "new"
+                     },
+                     {
+                         "productCode":  "FO-CH02",
+                         "group":  "FILE",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  false,
+                         "rank":  61,
+                         "share":  0,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-011",
+                         "group":  "BPEN",
+                         "colors":  [
+                                        "Black",
+                                        "Blue",
+                                        "Red"
+                                    ],
+                         "isNew":  false,
+                         "rank":  null,
+                         "share":  0,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-027",
+                         "group":  "BPEN",
+                         "colors":  [
+                                        "Blue",
+                                        "Red"
+                                    ],
+                         "isNew":  false,
+                         "rank":  null,
+                         "share":  0,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-063",
+                         "group":  "",
+                         "colors":  [
+                                        "Blue",
+                                        "Red"
+                                    ],
+                         "isNew":  false,
+                         "rank":  null,
+                         "share":  0,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-WBI01",
+                         "group":  "WB",
+                         "colors":  [
+                                        "Blue",
+                                        "Red",
+                                        "Black"
+                                    ],
+                         "isNew":  false,
+                         "rank":  null,
+                         "share":  0,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-WBI004",
+                         "group":  "WB",
+                         "colors":  [
+                                        "Blue",
+                                        "Red",
+                                        "Black"
+                                    ],
+                         "isNew":  false,
+                         "rank":  null,
+                         "share":  0,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-WBE01",
+                         "group":  "WB",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  false,
+                         "rank":  null,
+                         "share":  0,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-CP09",
+                         "group":  "SKUL",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  false,
+                         "rank":  null,
+                         "share":  0,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-CT02",
+                         "group":  "SKUL",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  false,
+                         "rank":  null,
+                         "share":  0,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-G004",
+                         "group":  "SKUL",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  false,
+                         "rank":  null,
+                         "share":  0,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-SC01",
+                         "group":  "SKUL",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  false,
+                         "rank":  null,
+                         "share":  0,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-DB007",
+                         "group":  "FILE",
+                         "colors":  [
+                                        "Blue",
+                                        "Green"
+                                    ],
+                         "isNew":  false,
+                         "rank":  null,
+                         "share":  0,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-DB008",
+                         "group":  "FILE",
+                         "colors":  [
+                                        "Blue",
+                                        "Green",
+                                        "Black"
+                                    ],
+                         "isNew":  false,
+                         "rank":  null,
+                         "share":  0,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-DB009",
+                         "group":  "FILE",
+                         "colors":  [
+                                        "Blue",
+                                        "Green"
+                                    ],
+                         "isNew":  false,
+                         "rank":  null,
+                         "share":  0,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-DB010",
+                         "group":  "FILE",
+                         "colors":  [
+                                        "Blue",
+                                        "Green"
+                                    ],
+                         "isNew":  false,
+                         "rank":  null,
+                         "share":  0,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-E01",
+                         "group":  "SKUL",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  false,
+                         "rank":  null,
+                         "share":  0,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-E02",
+                         "group":  "SKUL",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  false,
+                         "rank":  null,
+                         "share":  0,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "GP-020",
+                         "group":  "SKUL",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  false,
+                         "rank":  null,
+                         "share":  0,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-GP01",
+                         "group":  "SKUL",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  false,
+                         "rank":  null,
+                         "share":  0,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-GP02",
+                         "group":  "SKUL",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  false,
+                         "rank":  null,
+                         "share":  0,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "BP-010",
+                         "group":  "",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  true,
+                         "rank":  null,
+                         "share":  0,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "BP-016",
+                         "group":  "",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  true,
+                         "rank":  null,
+                         "share":  0,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "BP-017",
+                         "group":  "",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  true,
+                         "rank":  null,
+                         "share":  0,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "BP-018",
+                         "group":  "",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  true,
+                         "rank":  null,
+                         "share":  0,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "SC-015",
+                         "group":  "",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  true,
+                         "rank":  null,
+                         "share":  0,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "SC-021",
+                         "group":  "",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  true,
+                         "rank":  null,
+                         "share":  0,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-SG001",
+                         "group":  "",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  true,
+                         "rank":  null,
+                         "share":  0,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-BKT043",
+                         "group":  "",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  true,
+                         "rank":  null,
+                         "share":  0,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "FO-BKT044",
+                         "group":  "",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  true,
+                         "rank":  null,
+                         "share":  0,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "IK COPY PAPER A4 80G",
+                         "group":  "",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  true,
+                         "rank":  null,
+                         "share":  0,
+                         "badge":  null
+                     },
+                     {
+                         "productCode":  "IK COPY PAPER A4 70G",
+                         "group":  "",
+                         "colors":  [
+
+                                    ],
+                         "isNew":  true,
+                         "rank":  null,
+                         "share":  0,
+                         "badge":  null
+                     }
+                 ],
+    "highlights":  [
+
+                   ]
+}
