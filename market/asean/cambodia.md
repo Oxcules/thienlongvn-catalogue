@@ -1,22 +1,14 @@
-# Campuchia · Sản phẩm bán chạy
-
-DANH SÁCH MẪU – thay bằng danh sách bán chạy thực tế của thị trường Campuchia.
+# Campuchia · Giới thiệu thị trường
 
 <!--
-Cách ghi:
-  - Mỗi dòng bắt đầu bằng "- " là 1 mã, viết đúng như trong catalogue (không phân biệt hoa/thường, dấu gạch).
-  - Ghi chú (tuỳ chọn) đặt sau dấu "|", sẽ hiện trong khung xem ảnh.
-  - Các dòng "## ..." chỉ để chia nhóm cho dễ đọc, trang web bỏ qua.
-  - Đoạn văn thường (như dòng "DANH SÁCH MẪU" ở trên) hiện thành ghi chú phía trên trang.
+File này là đoạn GIỚI THIỆU hiện ở phần đầu trang Campuchia (render bằng marked.js).
+  - Dòng "# ..." đầu file bị bỏ qua (chỉ để dễ đọc).
+  - Viết giọng giới thiệu, tự tin, gọn. KHÔNG ghi số liệu nội bộ (doanh số, giá, tồn kho, mã SAP).
+  - Danh sách sản phẩm, thứ hạng, biểu đồ lấy từ data/cambodia.json – không sửa ở đây.
 -->
 
-## Writings
-- FO-GEL04 | Ví dụ ghi chú: Top 1
-- FO-057
-- FO-GELB08
+FlexOffice đồng hành cùng nhà phân phối và đại lý tại **Campuchia** với dải sản phẩm văn phòng phẩm
+đầy đủ – từ bút bi, bút gel, bút lông đến bìa hồ sơ và dụng cụ học sinh.
 
-## Office supplies
-- FO-CBF01
-
-## Coloring
-- ACM-C010
+Bút bi FlexOffice là lựa chọn quen thuộc của trường học và văn phòng: viết êm, mực đều, giá hợp lý.
+Năm 2026, danh mục tiếp tục mở rộng với nhiều sản phẩm mới.

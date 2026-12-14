@@ -3,34 +3,63 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Campuchia · Sản phẩm bán chạy – Catalogue 2026</title>
+    <title>Campuchia · Sản phẩm nổi bật – Catalogue 2026</title>
     <link rel="stylesheet" href="../../css/base.css" />
     <link rel="stylesheet" href="../../css/layout.css" />
-    <link rel="stylesheet" href="../../css/board.css" />
-    <link rel="stylesheet" href="../../css/preview.css" />
+    <link rel="stylesheet" href="../../css/product.css" />
+    <link rel="stylesheet" href="../../css/market.css" />
     <link rel="stylesheet" href="../../css/responsive.css" />
   </head>
-  <!-- data-market: id trong js/data/markets.js, đồng thời là tên file .md cùng thư mục -->
+  <!-- Trang chi tiết: dữ liệu data/<data-market>.json · giới thiệu <data-market>.md cùng thư mục -->
   <body data-root="../../" data-market="cambodia">
     <header id="site-header" class="site-header"></header>
-    <div id="toolbar" class="toolbar"></div>
     <div id="notice" class="notice" hidden></div>
-    <div id="res" aria-live="polite"></div>
-    <main id="board" class="board"></main>
+
+    <main class="market">
+      <section id="hero" class="hero"></section>
+
+      <section>
+        <div class="section-head"><h2>Sản phẩm tại thị trường</h2><span id="product-count"></span></div>
+        <div id="product-filters" class="pfilters"></div>
+        <div id="product-grid" class="pgrid"></div>
+      </section>
+
+      <section>
+        <div class="section-head"><h2>Sản phẩm được ưa chuộng</h2><span>Tỷ lệ % trên tổng lựa chọn tại thị trường</span></div>
+        <div class="charts">
+          <figure class="chart chart--wide">
+            <figcaption>Top 10 sản phẩm<span id="pareto-note"></span></figcaption>
+            <div class="chart__box"><canvas id="chart-pareto"></canvas></div>
+          </figure>
+          <figure class="chart">
+            <figcaption>Cơ cấu theo ngành hàng<span>Tỷ lệ lựa chọn của từng ngành hàng</span></figcaption>
+            <div class="chart__box"><canvas id="chart-donut"></canvas></div>
+          </figure>
+          <figure class="chart">
+            <figcaption>Độ đa dạng dải sản phẩm<span>Số mã sản phẩm theo ngành hàng</span></figcaption>
+            <div class="chart__box"><canvas id="chart-range"></canvas></div>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="product-modal" class="modal"></dialog>
     <footer id="site-footer" class="site-footer"></footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
     <script src="../../js/core/utils.js"></script>
     <script src="../../js/data/business-units.js"></script>
     <script src="../../js/data/markets.js"></script>
     <script src="../../js/data/catalogue.js"></script>
+    <script src="../../js/data/product-categories.js"></script>
     <script src="../../js/components/site-header.js"></script>
     <script src="../../js/components/site-footer.js"></script>
-    <script src="../../js/features/board.js"></script>
-    <script src="../../js/features/collapse.js"></script>
-    <script src="../../js/features/preview.js"></script>
-    <script src="../../js/features/search.js"></script>
-    <script src="../../js/features/catalogue-view.js"></script>
-    <script src="../../js/features/market-list.js"></script>
-    <script src="../../js/pages/market.js"></script>
+    <script src="../../js/features/market-data.js"></script>
+    <script src="../../js/features/market-hero.js"></script>
+    <script src="../../js/features/product-grid.js"></script>
+    <script src="../../js/features/product-modal.js"></script>
+    <script src="../../js/features/market-charts.js"></script>
+    <script src="../../js/pages/market-detail.js"></script>
   </body>
 </html>
