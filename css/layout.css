@@ -140,6 +140,21 @@
   text-decoration: none;
 }
 
+/* Link trang phụ (POSM) */
+.site-nav .site-nav__page {
+  padding: 5px 10px;
+  border: 1px solid #b8c2cf;
+  border-radius: 6px;
+  background: #fff;
+}
+.site-nav .site-nav__page:hover {
+  background: var(--bg);
+  text-decoration: none;
+}
+.site-nav .site-nav__page[aria-current="page"] {
+  border-color: var(--ink);
+}
+
 /* Nút xem / tải PDF */
 .site-nav .pdf-actions {
   margin-left: auto;

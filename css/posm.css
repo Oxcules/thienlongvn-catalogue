@@ -1,0 +1,379 @@
+/* =========================================================
+   POSM – trang posm.html (js/pages/posm.js)
+   Màu từng nhóm truyền qua biến --c (khai báo trong js/data/posm.js)
+   ========================================================= */
+
+.posm-intro,
+.posm-block {
+  margin: 18px var(--gutter) 0;
+}
+.posm-h2 {
+  font-size: 16px;
+  margin: 0 0 10px;
+}
+
+/* ---------- 5 nhóm ---------- */
+.posm-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+.posm-group {
+  font: inherit;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--c);
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 12.5px;
+  color: var(--ink);
+  line-height: 1.45;
+}
+.posm-group:hover {
+  background: var(--bg);
+}
+.posm-group__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.posm-group__head strong {
+  font-size: 14.5px;
+  color: var(--c);
+}
+.posm-group__count {
+  font-size: 11.5px;
+  color: var(--mute);
+  white-space: nowrap;
+}
+.posm-group__en {
+  font-size: 11.5px;
+  color: var(--mute);
+  font-style: italic;
+}
+.posm-group__row b {
+  color: var(--mute);
+  font-weight: normal;
+}
+
+/* ---------- Lưới thẻ ---------- */
+#posm-list {
+  scroll-margin-top: 70px; /* chừa chỗ cho toolbar sticky */
+}
+.posm-section {
+  margin-top: 22px;
+}
+.posm-section__title {
+  font-size: 15px;
+  margin: 0 0 10px;
+  padding-left: 10px;
+  border-left: 4px solid var(--c);
+  color: var(--c);
+}
+.posm-section__title small {
+  font-weight: normal;
+  font-size: 12px;
+  color: var(--mute);
+  margin-left: 4px;
+}
+.posm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px;
+}
+.posm-card {
+  font: inherit;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+  cursor: pointer;
+  color: var(--ink);
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+.posm-card:hover,
+.posm-card:focus-visible {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+  border-color: var(--c);
+}
+.posm-card__img {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 170px;
+  background: #f3f5f8;
+  padding: 8px;
+}
+.posm-card__img img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.posm-card__more {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  font-size: 11px;
+  background: rgba(29, 36, 48, 0.75);
+  color: #fff;
+  border-radius: 10px;
+  padding: 2px 7px;
+}
+.posm-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px 12px;
+  border-top: 3px solid var(--c);
+}
+.posm-card__tag {
+  align-self: flex-start;
+  font-size: 10.5px;
+  font-weight: bold;
+  letter-spacing: 0.3px;
+  color: #fff;
+  background: var(--c);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+.posm-card__name {
+  font-size: 14.5px;
+  font-weight: bold;
+}
+.posm-card__en {
+  font-size: 11.5px;
+  color: var(--mute);
+  font-style: italic;
+}
+.posm-card__place {
+  font-size: 12px;
+  color: #3a4552;
+  line-height: 1.4;
+  margin-top: 2px;
+}
+.posm-empty {
+  margin-top: 20px;
+  color: var(--mute);
+  font-size: 13px;
+}
+
+/* ---------- Dễ nhầm lẫn ---------- */
+.posm-vs-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 10px;
+}
+.posm-vs {
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.posm-vs__pair {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.posm-vs__pair span {
+  font-size: 11px;
+  color: #fff;
+  background: #d23c3c;
+  border-radius: 10px;
+  padding: 1px 7px;
+}
+.posm-vs p {
+  margin: 5px 0 0;
+  color: #3a4552;
+}
+
+/* ---------- Hot zone ---------- */
+.posm-hot {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(240px, 2fr);
+  gap: 16px;
+  align-items: start;
+}
+.posm-hot__img {
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: #fff;
+}
+.posm-hot__img img {
+  width: 100%;
+  display: block;
+}
+.posm-hot__rules {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.posm-hot__rules li + li {
+  margin-top: 6px;
+}
+
+/* ---------- Khung chi tiết (<dialog>) ---------- */
+#posm-dialog {
+  border: 0;
+  border-radius: 12px;
+  padding: 0;
+  width: min(960px, 94vw);
+  max-height: 92vh;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+#posm-dialog::backdrop {
+  background: rgba(15, 20, 30, 0.6);
+}
+.posm-dlg {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(260px, 2fr);
+}
+.posm-dlg--zoom {
+  display: block;
+}
+.posm-dlg__close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(29, 36, 48, 0.8);
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.posm-dlg__media {
+  background: #f3f5f8;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+.posm-dlg__main {
+  max-width: 100%;
+  max-height: 62vh;
+  object-fit: contain;
+  display: block;
+}
+.posm-dlg--zoom .posm-dlg__main {
+  width: 100%;
+  max-height: 90vh;
+}
+.posm-dlg__thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+.posm-dlg__thumbs button {
+  width: 64px;
+  height: 64px;
+  padding: 3px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+.posm-dlg__thumbs button[aria-pressed="true"] {
+  border-color: var(--c);
+}
+.posm-dlg__thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.posm-dlg__info {
+  padding: 20px 22px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  overflow-y: auto;
+}
+.posm-dlg__info h3 {
+  font-size: 19px;
+  margin: 8px 0 12px;
+  color: var(--c);
+}
+.posm-dlg__info h3 small {
+  display: block;
+  font-size: 12.5px;
+  font-weight: normal;
+  font-style: italic;
+  color: var(--mute);
+}
+.posm-dlg__info dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 12px;
+}
+.posm-dlg__info dt {
+  color: var(--mute);
+}
+.posm-dlg__info dd {
+  margin: 0;
+}
+.posm-dlg__info h4 {
+  margin: 16px 0 6px;
+  font-size: 13.5px;
+}
+.posm-dlg__info ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+/* ---------- Điện thoại ---------- */
+@media (max-width: 760px) {
+  /* Hàng nút lọc: cuộn ngang thay vì tràn trang */
+  .toolbar .grp.posm-chips {
+    flex: 1 1 100%;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .toolbar .grp.posm-chips .bubtn {
+    flex: none;
+    white-space: nowrap;
+  }
+  .posm-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .posm-card__img {
+    height: 130px;
+  }
+  .posm-hot,
+  .posm-dlg {
+    grid-template-columns: 1fr;
+  }
+  .posm-dlg__main {
+    max-height: 45vh;
+  }
+  .posm-vs-list {
+    grid-template-columns: 1fr;
+  }
+}
