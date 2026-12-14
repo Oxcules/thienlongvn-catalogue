@@ -1,0 +1,137 @@
+/* =========================================================
+   MARKET – trang chi tiết thị trường: khung trang, HERO, biểu đồ, bản in
+   (js/features/market-hero.js, market-charts.js)
+   ========================================================= */
+.market {
+  padding: 0 var(--gutter) 28px;
+}
+.market section {
+  margin-top: 28px;
+}
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-bottom: 10px;
+}
+.section-head h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.section-head span {
+  font-size: 12.5px;
+  color: var(--mute);
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 24px;
+  margin-top: 8px !important;
+  padding: 22px 24px;
+  border-radius: 12px;
+  background: var(--fo);
+  color: #fff;
+}
+.hero__title {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+.hero__intro {
+  font-size: 14px;
+  line-height: 1.6;
+}
+.hero__intro p {
+  margin: 0 0 6px;
+}
+.hero__highlights {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+.hero__stats {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  align-content: center;
+}
+.hero__stats div {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.hero__stats dd {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+}
+.hero__stats dt {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+/* ---------- Biểu đồ ---------- */
+.charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.chart {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.chart--wide {
+  grid-column: 1 / -1;
+}
+.chart figcaption {
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+.chart figcaption span {
+  display: block;
+  font-weight: normal;
+  font-size: 12.5px;
+  color: var(--mute);
+}
+.chart__box {
+  position: relative;
+  height: 280px;
+}
+.chart--wide .chart__box {
+  height: 340px;
+}
+
+/* ---------- Điện thoại ---------- */
+@media (max-width: 760px) {
+  .hero,
+  .charts,
+  .modal[open] {
+    grid-template-columns: 1fr;
+  }
+  .hero { padding: 16px; }
+  .hero__stats dd { font-size: 22px; }
+  .pgrid { grid-template-columns: 1fr; } /* cột BU xếp dọc như trang chủ */
+  .bucol__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pfilters__q { order: -1; width: 100%; margin-left: 0; font-size: 16px; }
+  .modal__media { min-height: 220px; border-right: 0; border-bottom: 1px solid var(--line); }
+}
+
+/* ---------- In / xuất PDF ---------- */
+@media print {
+  .site-nav,
+  .pfilters,
+  .modal,
+  .site-footer { display: none !important; }
+  .hero { background: none; color: var(--ink); border: 2px solid var(--fo); }
+  .pgrid { grid-template-columns: 1fr; }
+  .bucol { break-before: page; }
+  .bucol__cards { grid-template-columns: repeat(4, 1fr); }
+  .pcard, .chart { break-inside: avoid; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
