@@ -6,15 +6,14 @@
   "use strict";
 
   const { escapeHtml: e } = TL.utils;
-  const { TOP_N, top, sumShare, pct } = TL.MarketData;
+  const { sumShare, pct } = TL.MarketData;
 
-  /** Câu điểm nhấn tự sinh khi JSON không có "highlights". */
+  /** Câu điểm nhấn tự sinh khi JSON không có "highlights" (không nêu thứ hạng Top). */
   function autoHighlights(countryName, products) {
-    const top3 = products.filter((p) => p.rank && p.rank <= 3).map((p) => e(p.code));
     const best = products.filter((p) => p.isBest);
     const fresh = products.filter((p) => p.isNew).length;
     return [
-      top3.length && `<b>${top3.join(", ")}</b> là 3 sản phẩm được chọn nhiều nhất tại ${e(countryName)}.`,
+      `Dải sản phẩm FlexOffice đầy đủ, sẵn sàng phục vụ thị trường ${e(countryName)}.`,
       best.length && `<b>${best.length} sản phẩm chủ lực</b> tạo nên ~${pct(sumShare(best))} lựa chọn của khách hàng.`,
       fresh && `<b>${fresh} sản phẩm mới 2026</b> đã có mặt trên thị trường.`,
     ].filter(Boolean);
@@ -38,7 +37,7 @@
       [products.length, "mã sản phẩm"],
       [new Set(products.map((p) => p.category)).size, "ngành hàng"],
       [products.filter((p) => p.isNew).length, "sản phẩm mới 2026"],
-      [`~${pct(sumShare(top(products)))}`, `lựa chọn thuộc Top ${TOP_N}`],
+      [new Set(products.map((p) => p.bu)).size, "nhóm hàng (BU)"],
     ];
     target.innerHTML = `
       <div>

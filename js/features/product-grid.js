@@ -1,7 +1,7 @@
 /**
- * Lưới sản phẩm chia cột theo BU (giống board trang chủ): tab ngành hàng + nút Best Seller / Mới + ô tìm + card.
- * Trong mỗi cột BU, card xếp theo thứ hạng.
- * Card: ảnh, thứ hạng (1st 2nd 3rd · #4…#10), ribbon, mã, tên, ô màu nhỏ (rê chuột hiện tên màu).
+ * Lưới sản phẩm chia cột theo BU (giống board trang chủ): tab ngành hàng + nút Mới 2026 + ô tìm + card.
+ * Trong mỗi cột BU, mã được chọn nhiều đứng trước (KHÔNG hiện số thứ hạng).
+ * Card: ảnh, ribbon New 2026, mã, tên, ô màu nhỏ (rê chuột hiện tên màu).
  * Dùng: TL.ProductGrid.mount({ filters, grid, count, products, onOpen })
  */
 (function (TL) {
@@ -9,19 +9,9 @@
 
   const { $$, escapeHtml: e, normalizeCode } = TL.utils;
   const { swatch } = TL.productCategories;
-  const { TOP_N } = TL.MarketData;
-
-  const RANK_LABELS = { 1: "1st", 2: "2nd", 3: "3rd" };
-
-  function rankTag(p) {
-    if (!p.rank || p.rank > TOP_N) return "";
-    const tier = p.rank <= 3 ? ` rank--${p.rank}` : "";
-    return `<span class="rank${tier}" title="Top ${p.rank} tại thị trường">${RANK_LABELS[p.rank] || `#${p.rank}`}</span>`;
-  }
 
   function ribbons(p) {
-    const tags = [p.isBest && `<span class="ribbon">Best Seller</span>`, p.isNew && `<span class="ribbon ribbon--new">New 2026</span>`];
-    return `<span class="ribbons">${tags.filter(Boolean).join("")}</span>`;
+    return `<span class="ribbons">${p.isNew ? `<span class="ribbon ribbon--new">New 2026</span>` : ""}</span>`;
   }
 
   /** 1 ô vuông / màu. Tên màu nằm trong data-name → CSS hiện khi rê chuột. */
@@ -43,9 +33,9 @@
 
   function card(p) {
     return `
-      <article class="pcard${p.isBest ? " is-best" : ""}">
+      <article class="pcard">
         <button type="button" class="pcard__media" data-open="${e(p.code)}" aria-label="Xem chi tiết ${e(p.code)}">
-          ${image(p, "pcard__img")}${rankTag(p)}${ribbons(p)}
+          ${image(p, "pcard__img")}${ribbons(p)}
         </button>
         <div class="pcard__code">${e(p.code)}</div>
         <div class="pcard__title">${e(p.title)}</div>
@@ -54,7 +44,7 @@
   }
 
   function mount({ filters, grid, count, products, onOpen }) {
-    const state = { category: "all", best: false, fresh: false, query: "" };
+    const state = { category: "all", fresh: false, query: "" };
 
     const tabs = [{ key: "all", name: "Tất cả" }]
       .concat(TL.MarketData.byCategory(products))
@@ -65,7 +55,6 @@
       .join("");
     filters.innerHTML = `
       ${tabs}
-      <button type="button" class="ptab ptab--flag" data-flag="best" aria-pressed="false">★ Best Seller</button>
       <button type="button" class="ptab ptab--flag" data-flag="fresh" aria-pressed="false">Mới 2026</button>
       <input class="pfilters__q" type="search" placeholder="Tìm mã…" aria-label="Tìm mã sản phẩm" autocomplete="off">`;
 
@@ -74,7 +63,7 @@
     grid.style.setProperty("--cols", columns.length);
 
     function column(bu, list) {
-      const mine = list.filter((p) => p.bu === bu.name); // đã xếp theo thứ hạng từ market-data.js
+      const mine = list.filter((p) => p.bu === bu.name); // đã sắp thứ tự sẵn trong market-data.js
       const total = products.filter((p) => p.bu === bu.name).length;
       return `
         <section class="bucol" style="--c:${bu.color}">
@@ -87,7 +76,6 @@
       const list = products.filter(
         (p) =>
           (state.category === "all" || p.category === state.category) &&
-          (!state.best || p.isBest) &&
           (!state.fresh || p.isNew) &&
           (!state.query || normalizeCode(`${p.code} ${p.title}`).includes(state.query)),
       );
@@ -119,5 +107,5 @@
     render();
   }
 
-  TL.ProductGrid = { mount, rankTag, ribbons, swatches, image };
+  TL.ProductGrid = { mount, ribbons, swatches, image };
 })(window.TL);

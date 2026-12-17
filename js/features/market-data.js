@@ -9,7 +9,6 @@
   const { normalizeCode, url } = TL.utils;
   const { classify, buOf, productTitle } = TL.productCategories;
 
-  const TOP_N = 10; // số mã được đánh số 1st…10 và vẽ trên biểu đồ Top
   const catalogueIndex = new Map(TL.CATALOGUE.map((item) => [normalizeCode(item.code), item]));
 
   /** Bổ sung ảnh, ngành hàng, tên hiển thị, trang catalogue cho 1 mã. */
@@ -33,7 +32,7 @@
     };
   }
 
-  /** Mã có thứ hạng lên trước (1st, 2nd…), rồi mã mới, rồi theo mã. */
+  /** Thứ tự hiển thị: mã được chọn nhiều lên trước (không hiện số thứ hạng), rồi mã mới, rồi theo mã. */
   function byRank(a, b) {
     if (a.rank && b.rank) return a.rank - b.rank;
     if (a.rank || b.rank) return a.rank ? -1 : 1;
@@ -52,7 +51,6 @@
     };
   }
 
-  const top = (products) => products.filter((p) => p.rank && p.rank <= TOP_N);
   const sumShare = (list) => list.reduce((sum, p) => sum + p.share, 0);
   const pct = (share) => `${Math.round(share * 100)}%`;
 
@@ -64,5 +62,5 @@
     }).filter((c) => c.count > 0);
   }
 
-  TL.MarketData = { TOP_N, load, top, sumShare, pct, byCategory };
+  TL.MarketData = { load, sumShare, pct, byCategory };
 })(window.TL);

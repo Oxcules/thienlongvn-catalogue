@@ -1,5 +1,5 @@
 /**
- * Khung chi tiết sản phẩm (<dialog>): ảnh lớn, thứ hạng, màu, trang catalogue, nút liên hệ.
+ * Khung chi tiết sản phẩm (<dialog>): ảnh lớn, ribbon, màu, trang catalogue, nút liên hệ.
  * Dùng: const open = TL.ProductModal.create(dialogEl, { products, country }); open("FO-047");
  * Nút [Liên hệ đặt hàng] chỉ hiện khi markets.js có contact.email / contact.zalo cho nước đó.
  */
@@ -7,7 +7,7 @@
   "use strict";
 
   const { escapeHtml: e } = TL.utils;
-  const { rankTag, ribbons, swatches, image } = TL.ProductGrid;
+  const { ribbons, swatches, image } = TL.ProductGrid;
 
   function contactButtons(country, code) {
     const { email, zalo } = country.contact || {};
@@ -34,7 +34,7 @@
         <button type="button" class="modal__close" data-close aria-label="Đóng">×</button>
         <div class="modal__media">${image(p, "modal__img")}</div>
         <div class="modal__info">
-          <div class="modal__tags">${rankTag(p)}${ribbons(p)}</div>
+          <div class="modal__tags">${ribbons(p)}</div>
           <h3>${e(p.code)}</h3>
           <p class="modal__title">${e(p.title)}</p>
           <dl>

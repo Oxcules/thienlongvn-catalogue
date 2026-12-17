@@ -1,7 +1,7 @@
 /**
  * Trang chi tiết thị trường (market/<region>/<country>.html).
- * Chỉ ghép các phần: header/footer → dữ liệu → hero → lưới sản phẩm + modal → biểu đồ.
- * Mỗi phần nằm trong js/features/ (market-data, market-hero, product-grid, product-modal, market-charts).
+ * Chỉ ghép các phần: header/footer → dữ liệu → hero → lưới sản phẩm + modal.
+ * Mỗi phần nằm trong js/features/ (market-data, market-hero, product-grid, product-modal).
  */
 (function (TL) {
   "use strict";
@@ -45,12 +45,7 @@
       count: $("#product-count"),
       products,
       onOpen: TL.ProductModal.create($("#product-modal"), { products, country }),
-    });
-    TL.MarketCharts.render(
-      { pareto: $("#chart-pareto"), paretoNote: $("#pareto-note"), donut: $("#chart-donut"), range: $("#chart-range") },
-      products,
-    );
-  }
+    });  }
 
   function showError(html) {
     const notice = $("#notice");

@@ -1,6 +1,6 @@
 /**
- * Ngành hàng công khai (dùng cho tab lọc + biểu đồ trang thị trường) và bảng màu chip.
- * Thứ tự mảng = thứ tự tab = màu cố định trên biểu đồ (màu đi theo ngành hàng, không theo thứ hạng).
+ * Ngành hàng công khai (dùng cho tab lọc trang thị trường) và bảng màu chip.
+ * Thứ tự mảng = thứ tự tab.
  *
  * Cách xếp 1 mã vào ngành hàng (TL.productCategories.classify):
  *   1. Mã có trong catalogue.js → theo BU/CATE của catalogue.
