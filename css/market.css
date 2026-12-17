@@ -1,6 +1,6 @@
 /* =========================================================
-   MARKET – trang chi tiết thị trường: khung trang, HERO, biểu đồ, bản in
-   (js/features/market-hero.js, market-charts.js)
+   MARKET – trang chi tiết thị trường: khung trang, HERO, bản in
+   (js/features/market-hero.js)
    ========================================================= */
 .market {
   padding: 0 var(--gutter) 28px;
@@ -74,43 +74,9 @@
   opacity: 0.85;
 }
 
-/* ---------- Biểu đồ ---------- */
-.charts {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
-.chart {
-  margin: 0;
-  padding: 14px 16px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-}
-.chart--wide {
-  grid-column: 1 / -1;
-}
-.chart figcaption {
-  margin-bottom: 8px;
-  font-weight: bold;
-}
-.chart figcaption span {
-  display: block;
-  font-weight: normal;
-  font-size: 12.5px;
-  color: var(--mute);
-}
-.chart__box {
-  position: relative;
-  height: 280px;
-}
-.chart--wide .chart__box {
-  height: 340px;
-}
-
 /* ---------- Điện thoại ---------- */
 @media (max-width: 760px) {
   .hero,
-  .charts,
   .modal[open] {
     grid-template-columns: 1fr;
   }
@@ -132,6 +98,6 @@
   .pgrid { grid-template-columns: 1fr; }
   .bucol { break-before: page; }
   .bucol__cards { grid-template-columns: repeat(4, 1fr); }
-  .pcard, .chart { break-inside: avoid; }
+  .pcard { break-inside: avoid; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
