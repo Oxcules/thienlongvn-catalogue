@@ -10,26 +10,46 @@ Quy tắc chung của dự án xem thêm tại [prompt/_rule.md](prompt/_rule.md
 ```
 CATALOGUE-WEB/
 ├── index.html                    # Trang chủ – toàn bộ catalogue
+├── posm.html                     # Trang POSM – các loại kệ/khay/bảng thông tin tại điểm bán (xem 3.9)
+├── structure.html                # Trang Product structure (Anh trên, Việt dưới): tổng quan, trang từng sản phẩm, so sánh (xem 3.11)
 ├── _structured.md                # (file này) cấu trúc & hướng dẫn thay đổi
 ├── README.md                     # Giới thiệu, cách dùng, triển khai
 │
 ├── css/                          # Toàn bộ giao diện
+│   ├── access-gate.css           # Màn hình mật khẩu (nạp ĐẦU TIÊN trong <head>, xem 3.10)
 │   ├── base.css                  # Biến màu (:root), reset, [hidden], reduced-motion
 │   ├── layout.css                # Header, nav, toolbar, nút, ô tìm, kết quả tìm, notice, footer
 │   ├── board.css                 # Board: rail, nhãn cấp, cột BU, CATE, SUB, BRAND, chip mã
 │   ├── preview.css               # Khung xem ảnh #pv
-│   ├── product.css               # Trang chi tiết: bộ lọc, card, thứ hạng, ô màu, modal
-│   ├── market.css                # Trang chi tiết: HERO, biểu đồ, điện thoại, bản in
+│   ├── product.css               # Trang chi tiết: bộ lọc, card, ribbon, ô màu, modal
+│   ├── market.css                # Trang chi tiết: HERO, điện thoại, bản in
+│   ├── posm.css                  # Trang POSM: thẻ nhóm, lưới thẻ, "dễ nhầm lẫn", hot zone, khung chi tiết
+│   ├── structure.css             # Trang Product structure: phần chung, trang tổng, so sánh, kiểm tra
+│   ├── structure-product.css     # Trang Product structure: trang 1 sản phẩm (#gel, #ballpoint…)
+│   ├── structure-actions.css     # Trang Product structure: nút, khay so sánh, khung chọn 2 sản phẩm
+│   ├── structure-terms.css       # Trang Product structure: từ khoá, khung giải thích, sơ đồ liên kết
 │   └── responsive.css            # Điện thoại ≤ 760px – LUÔN nạp cuối cùng
 │
 ├── js/
+│   ├── config/
+│   │   └── access.js             # Mã băm mật khẩu + chữ trên màn hình khoá (xem 3.10)
 │   ├── core/
+│   │   ├── access-gate.js        # Màn hình mật khẩu – nạp trong <head> mọi trang
+│   │   ├── bilingual.js          # TL.bi(["English", "Tiếng Việt"]): Anh trên, Việt dưới
+│   │   ├── icons.js              # TL.icon("arrow"): biểu tượng SVG cho nút
 │   │   └── utils.js              # $, $$, escapeHtml, normalizeCode, groupBy, url, productPath
 │   ├── data/                     # CHỈ chứa dữ liệu/cấu hình – sửa nội dung ở đây
 │   │   ├── catalogue.js          # 465 mã sản phẩm (TL.CATALOGUE)
 │   │   ├── business-units.js     # 5 BU: tên, tên Việt, màu, ẩn/hiện (TL.BUSINESS_UNITS)
 │   │   ├── markets.js            # Khu vực & quốc gia (TL.MARKETS) + contact (email/Zalo) từng nước
-│   │   └── product-categories.js # 8 ngành hàng công khai + màu biểu đồ + bảng màu ô chip
+│   │   ├── product-categories.js # 8 ngành hàng công khai + bảng màu ô chip
+│   │   ├── structure.js          # Phần chung: nhóm, nhóm so sánh, tên thông số, bảng bi/gel, nhu cầu khách (TL.STRUCTURE)
+│   │   ├── structure-pens.js     # Bút viết + khuôn dữ liệu 1 sản phẩm
+│   │   ├── structure-markers.js  # Bút lông
+│   │   ├── structure-colorings.js # Màu vẽ
+│   │   ├── structure-terms.js    # 22 từ khoá: nghĩa, cách tìm sản phẩm liên quan (TL.STRUCTURE_TERMS)
+│   │   ├── structure-quiz.js     # 7 câu hỏi tình huống (TL.STRUCTURE_QUIZ)
+│   │   └── posm.js               # POSM: 5 nhóm, 28 loại, cặp dễ nhầm, quy tắc hot zone (TL.POSM)
 │   ├── components/               # Thành phần dùng lại ở mọi trang
 │   │   ├── site-header.js        # Nav (dropdown thị trường + nút tải PDF) + H1 + dòng thống kê
 │   │   └── site-footer.js        # Danh sách thị trường + ghi chú nguồn
@@ -40,19 +60,31 @@ CATALOGUE-WEB/
 │   │   ├── search.js             # Tìm mã
 │   │   ├── market-list.js        # Đọc & đối chiếu file .md của thị trường
 │   │   ├── catalogue-view.js     # Ghép toolbar + board + các tính năng thành 1 view
-│   │   ├── market-data.js        # [chi tiết] Đọc data/<nước>.json, ghép catalogue, Top 10, % theo ngành
+│   │   ├── market-data.js        # [chi tiết] Đọc data/<nước>.json, ghép catalogue, % theo ngành
 │   │   ├── market-hero.js        # [chi tiết] HERO + đọc <nước>.md
-│   │   ├── product-grid.js       # [chi tiết] Bộ lọc + cột BU + card (thứ hạng 1st…#10, ô màu)
+│   │   ├── product-grid.js       # [chi tiết] Bộ lọc + cột BU + card (nhãn New 2026, ô màu) – không thứ hạng, không Best Seller
 │   │   ├── product-modal.js      # [chi tiết] Khung chi tiết sản phẩm
-│   │   └── market-charts.js      # [chi tiết] 3 biểu đồ Chart.js (chỉ %, số mã)
+│   │   ├── structure-view.js     # [structure] Mảnh dùng chung: ảnh ruột có số, bảng thông số, nút So sánh
+│   │   ├── structure-toc.js      # [structure] Thanh mục lục dính trên đầu, tô mục đang đọc
+│   │   ├── structure-overview.js # [structure] Trang tổng: tìm mã, cây bút, bi hay gel, tất cả SP, khách cần gì
+│   │   ├── structure-detail.js   # [structure] Trang 1 sản phẩm
+│   │   ├── structure-terms.js    # [structure] Gạch chân từ khoá + khung giải thích (rê chuột / chạm)
+│   │   ├── structure-term-page.js # [structure] Trang #term-<id>: sơ đồ liên kết, sản phẩm liên quan
+│   │   ├── structure-picker.js   # [structure] Khung chọn 2 sản phẩm để so sánh
+│   │   ├── structure-compare.js  # [structure] Khay 2 ô + cửa sổ so sánh, chỉ trong cùng nhóm
+│   │   └── structure-quiz.js     # [structure] Kiểm tra nhanh
+│   │   (đã xoá market-charts.js – trang chi tiết không còn biểu đồ)
 │   └── pages/                    # Điểm khởi chạy của từng loại trang
 │       ├── home.js               # Dùng cho index.html
 │       ├── market.js             # Trang quốc gia dạng board (đọc .md danh sách mã)
-│       └── market-detail.js      # Trang quốc gia dạng chi tiết (Campuchia) – chỉ ghép các feature
+│       ├── market-detail.js      # Trang quốc gia dạng chi tiết (Campuchia) – chỉ ghép các feature
+│       ├── structure.js          # Trang structure.html: ghép tính năng, điều hướng theo #id
+│       └── posm.js               # Trang posm.html: lọc nhóm, tìm, khung chi tiết <dialog>
 │
 ├── data/<nước>.json              # Dữ liệu CÔNG KHAI trang chi tiết (chỉ % + thứ hạng) – tạo bằng tools/
 ├── database/                     # Excel nội bộ – KHÔNG lên repo (.gitignore)
 ├── tools/build-data.html (+ .js) # Excel → data/<nước>.json, chạy trong trình duyệt, không link từ menu
+├── tools/password.html           # Tạo mã băm khi đổi mật khẩu (xem 3.10)
 │
 ├── market/                       # Thị trường – mỗi thư mục con = 1 khu vực
 │   └── asean/
@@ -62,12 +94,21 @@ CATALOGUE-WEB/
 │       └── thailand.html + thailand.md
 │
 ├── image/
+│   ├── POSM.pdf                  # Nguồn trang POSM (8 slide) – web không dùng trực tiếp
+│   ├── posm/<tên>.jpg            # Ảnh POSM cắt từ POSM.pdf
+│   ├── structure/pens/           # Ảnh cắt từ PPT, mỗi thư mục tối đa 22 ảnh
+│   ├── structure/markers/        #   <id>-card.jpg = ảnh thẻ, <id>-parts.jpg = hình cấu tạo
+│   ├── structure/colorings/
+│   ├── DemoStructured_PEN.png    # Mẫu thiết kế trang structure – web không dùng
 │   ├── products/<MÃ>.webp        # Ảnh cắt riêng theo mã (139 ảnh)
 │   └── pages/page-<TRANG>.webp   # Ảnh cả trang catalogue, theo số trang in (76 ảnh)
 │
 ├── pdf/                          # Bản lưu cục bộ của catalogue (gốc + nén) – web KHÔNG dùng, KHÔNG đưa lên GitHub
 │                                 #   Nút PDF trên header trỏ tới Google Drive (xem 3.5)
 ├── prompt/                       # Yêu cầu & quy tắc dự án (action.md, _rule.md)
+│   ├── _makeProduct.md           # Log số liệu lấy từ PPT: giá trị, số slide, câu ngoài PPT, chỗ thiếu
+│   ├── _TreeGraphProduct.md      # Thiết kế tree/graph sản phẩm, cơ sở của trang structure
+│   └── _password.local.md        # Ghi nhớ mật khẩu thật – KHÔNG lên Git (.gitignore)
 └── _archive/index.legacy.html    # Bản 1 file cũ (ảnh base64) – chỉ để đối chiếu, có thể xoá
 ```
 
@@ -190,7 +231,7 @@ Số cột board tự khớp số BU đang hiện (biến CSS `--cols`), không 
 | Dạng | Ví dụ | Dữ liệu | Script trang |
 |---|---|---|---|
 | Board (danh sách mã) | myanmar, laos, thailand | `<nước>.md` liệt kê mã | `js/pages/market.js` |
-| Chi tiết (hero + card + biểu đồ) | cambodia | `data/<nước>.json` + `<nước>.md` (đoạn giới thiệu) | `js/pages/market-detail.js` |
+| Chi tiết (hero + card) | cambodia | `data/<nước>.json` + `<nước>.md` (đoạn giới thiệu) | `js/pages/market-detail.js` |
 
 **Chuyển 1 nước sang dạng chi tiết:** tạo JSON bằng `tools/build-data.html` → lưu `data/<id>.json` →
 copy `market/asean/cambodia.html`, đổi `data-market` + `<title>` → viết đoạn giới thiệu vào `<id>.md`.
@@ -222,6 +263,7 @@ Dropdown "Thị trường" trên header (nhóm theo khu vực) và footer **tự
 | Muốn | Sửa ở đâu |
 |------|-----------|
 | Thêm/bớt link trên thanh điều hướng | `js/components/site-header.js` → hàm `renderNav` |
+| Màu các ô Thị trường / POSM / Cấu trúc sản phẩm | `css/base.css` → `--nav-market`, `--nav-posm`, `--nav-structure` |
 | Dropdown thị trường (nội dung, chữ "Chọn thị trường") | `js/components/site-header.js` → `renderMarketMenu` / `renderRegion`; danh sách nước lấy từ `markets.js` |
 | Đóng dropdown khi bấm ra ngoài / nhấn Esc | `js/components/site-header.js` → `bindMarketMenu` |
 | Đổi file PDF (nút "Xem Catalogue" + "Tải về") | `js/components/site-header.js` → `PDF_DRIVE_ID` (ID trong link chia sẻ Google Drive) |
@@ -262,6 +304,61 @@ Dropdown "Thị trường" trên header (nhóm theo khu vực) và footer **tự
    rồi `TL.CatalogueView.mount({ toolbar, results, board, items })` với danh sách mã cần hiển thị.
 3. Nạp script theo đúng thứ tự ở mục 2, file trang mới đặt cuối.
 
+### 3.9 Trang POSM (posm.html)
+
+| Muốn | Sửa ở đâu |
+|------|-----------|
+| Thêm/sửa/xoá 1 loại POSM | `js/data/posm.js` → mảng `items` (`group` phải trùng `id` trong `groups`) |
+| Thêm ảnh cho 1 loại | Đặt `image/posm/<tên>.jpg`, thêm `<tên>` vào `imgs` (ảnh đầu = ảnh đại diện) |
+| Đổi tên / màu / mô tả nhóm | `js/data/posm.js` → `groups` |
+| Cặp "dễ nhầm lẫn", quy tắc Hot Zone | `js/data/posm.js` → `confusions`, `hotZone` |
+| Link "POSM · Kệ trưng bày" trên nav | `js/components/site-header.js` → `renderNav` (tham số `activePage`) |
+
+### 3.10 Mật khẩu trang (khoá nhẹ)
+
+Mọi trang (index, posm, market/*) nạp trong `<head>`, **trước** CSS khác:
+`css/access-gate.css` → `js/config/access.js` → `js/core/access-gate.js`. Trang mới phải thêm 3 dòng này (đúng `../../` theo độ sâu).
+
+| Muốn | Làm gì |
+|------|--------|
+| Đổi mật khẩu | `tools/password.html` → tạo mã → dán vào `hash` trong `js/config/access.js`; ghi mật khẩu vào `prompt/_password.local.md` |
+| Tắt khoá | `hash: ""` trong `js/config/access.js` |
+| Nhớ mật khẩu mãi trên máy (mặc định: đóng tab/trình duyệt là phải nhập lại) | `remember: true` |
+| Thời gian tự khoá khi không thao tác (mặc định 15 phút, `0` = tắt) | `idleMinutes` |
+| Đổi chữ trên màn hình khoá | `title`, `message` trong `js/config/access.js` |
+| Khoá ngay | Nút "🔒 Khoá" góc dưới phải (hoặc Console: `TLAccess.lock()`) |
+
+Chỉ mã băm (SHA-256 + SALT) nằm trên Git, mật khẩu thật thì không. Đây **không phải bảo mật thật**:
+file dữ liệu (JSON, JS, ảnh) vẫn tải trực tiếp được nếu biết đường dẫn.
+
+### 3.11 Trang Product structure (structure.html)
+
+Mở `structure.html` là trang tổng. Mở `structure.html#gel` là trang bút gel (`#<id>` của sản phẩm bất kỳ).
+Mở `structure.html#term-dye` là trang từ khoá Dye (`#term-<id>` của từ khoá bất kỳ).
+Chữ viết dạng `["English", "Tiếng Việt"]`. Câu không có trong PPT viết `{ t: [...], added: true }`, web tự gắn nhãn.
+
+| Muốn | Sửa ở đâu |
+|------|-----------|
+| Thêm/sửa 1 sản phẩm | `js/data/structure-pens.js` / `-markers.js` / `-colorings.js` (khuôn ở đầu file pens), rồi ghi nguồn vào `prompt/_makeProduct.md` |
+| Thêm ảnh | `image/structure/pens/` / `markers/` / `colorings/`, ghi đường dẫn vào `card`, `inside`, `body`. Quá 22 ảnh thì tách thư mục mới |
+| Đổi vị trí số trên ảnh ruột bút | `inside.pins`: % tính từ mép trái ảnh |
+| Cho 2 sản phẩm so sánh được với nhau | Cùng `family`. Tên nhóm ở `families` trong `js/data/structure.js`. Bỏ `family` = ẩn nút So sánh |
+| Thêm tên thông số | `specNames` trong `js/data/structure.js` (thứ tự = thứ tự dòng). Khoá trong `specs` phải trùng |
+| Sửa bảng bi và gel, câu "khách nói" | `ballpointVsGel`, `needs` trong `js/data/structure.js` |
+| Ghép sản phẩm với mã hàng | `cates` (tên CATE trong `catalogue.js`) hoặc `codes` (liệt kê mã) |
+| Thêm câu hỏi | `js/data/structure-quiz.js` |
+| Thêm/sửa từ khoá (Dye, Pigment, Viscosity…) | `js/data/structure-terms.js`: thêm 1 khối là có gạch chân, trang riêng, sơ đồ và danh sách sản phẩm. Chữ được gạch chân: `words`. Sản phẩm liên quan: `find` |
+| Màu, kiểu nút | `.st-btn` đầu file `css/structure-actions.css` |
+| Thứ tự các mục trên trang sản phẩm | Hàm `render` cuối `js/features/structure-detail.js` |
+| Màu từng loại mục (learn cấu tạo, sell bán hàng, compare so sánh, ref tra cứu) | `[data-tone="…"]` đầu file `css/structure.css`; mục nào màu nào: `tone` trong `section({...})` |
+| Tên ngắn trên thanh mục lục | `short` trong `section({...})` của `structure-overview.js` / `structure-detail.js` |
+| Màu chủ đạo / màu bút bi / màu dòng khác nhau | `--st-main` / `--st-bi` / `--st-diff` đầu file `css/structure.css` |
+| Chữ tiếng Anh trên header | `NAV_TEXT` trong `js/components/site-header.js`; tên nước: `nameEn` trong `js/data/markets.js` |
+
+Trang khác muốn header tiếng Anh: gọi `TL.SiteHeader.render(el, { lang: "en", title, titleVi })` và nạp `js/core/bilingual.js`.
+
+Thứ tự nạp: `utils` → `bilingual` → `icons` → `markets`, `catalogue` → `structure` → `structure-pens/markers/colorings` → `structure-terms` → `structure-quiz` → components →
+`structure-view` → `structure-toc` → `structure-terms` → `structure-term-page` → `structure-overview/detail/picker/compare/quiz` → `pages/structure`.
 ---
 
 ## 4. Lưu ý quan trọng
@@ -292,7 +389,9 @@ Dropdown "Thị trường" trên header (nhóm theo khu vực) và footer **tự
 | Thêm/sửa/xoá mã sản phẩm | `js/data/catalogue.js` |
 | Thêm/đổi ảnh | `image/products/` (+ trường `img` nếu tên mới) |
 | Ẩn/hiện, đổi màu BU | `js/data/business-units.js` |
+| Thêm/sửa cấu trúc sản phẩm | `js/data/structure-pens.js` / `-markers.js` / `-colorings.js` + `image/structure/` + `prompt/_makeProduct.md` |
 | Đổi link điều hướng / dropdown thị trường | `js/components/site-header.js` |
 | Thay file PDF catalogue | Upload lên Google Drive (chia sẻ "Bất kỳ ai có đường liên kết") + sửa `PDF_DRIVE_ID` trong `js/components/site-header.js` |
 | Đổi chân trang | `js/components/site-footer.js` |
+| Đổi / tắt mật khẩu trang | `tools/password.html` → `js/config/access.js` |
 | Đổi màu sắc chung | `css/base.css` |

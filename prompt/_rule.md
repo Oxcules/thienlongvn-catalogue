@@ -13,3 +13,5 @@
 
 - Khi update có thay đổi cấu trúc thì sẽ phải update vào file [_structed.md] với việc update thêm các action lại sao cho ngắn gọn dễ hiểu cho lần sau bạn làm việc tốt hơn
 
+- Với hình ảnh, tách nhỏ ra, 1 folder nên chỉ có 15 - 22 hình là đẹp
+
