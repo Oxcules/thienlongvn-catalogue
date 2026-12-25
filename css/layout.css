@@ -69,9 +69,11 @@
   align-items: center;
   gap: 5px;
   padding: 5px 10px;
-  border: 1px solid #b8c2cf;
+  border: 1px solid var(--nav-market);
   border-radius: 6px;
-  background: #fff;
+  background: var(--nav-market);
+  color: #fff;
+  font-weight: bold;
   cursor: pointer;
   user-select: none;
 }
@@ -79,21 +81,16 @@
   display: none;
 }
 .market-menu__toggle:hover {
-  background: var(--bg);
+  filter: brightness(0.9);
 }
 .market-menu__label {
-  color: var(--mute);
+  font-weight: normal;
 }
-.market-menu__current {
-  color: var(--cate);
-}
-.market-menu__toggle.is-active .market-menu__current {
-  font-weight: bold;
-  color: var(--ink);
+.market-menu__toggle.is-active {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--nav-market); /* đang ở trang này */
 }
 .market-menu__caret {
   font-size: 10px;
-  color: var(--mute);
   transition: transform 0.15s;
 }
 .market-menu[open] .market-menu__caret {
@@ -140,19 +137,41 @@
   text-decoration: none;
 }
 
-/* Link trang phụ (POSM) */
+/* Link trang phụ (POSM, Cấu trúc sản phẩm) – mỗi ô 1 màu, đổi màu ở css/base.css */
 .site-nav .site-nav__page {
+  --c: var(--cate);
   padding: 5px 10px;
-  border: 1px solid #b8c2cf;
+  border: 1px solid var(--c);
   border-radius: 6px;
-  background: #fff;
+  background: var(--c);
+  color: #fff;
+  font-weight: bold;
+}
+.site-nav .site-nav__page--posm {
+  --c: var(--nav-posm);
+}
+.site-nav .site-nav__page--structure {
+  --c: var(--nav-structure);
 }
 .site-nav .site-nav__page:hover {
-  background: var(--bg);
+  filter: brightness(0.9);
   text-decoration: none;
 }
 .site-nav .site-nav__page[aria-current="page"] {
-  border-color: var(--ink);
+  color: #fff;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--c); /* đang ở trang này */
+}
+
+/* Nhãn 2 dòng Anh/Việt (trang dùng lang: "en") */
+.site-nav__text {
+  display: inline-block;
+  line-height: 1.2;
+}
+.site-nav .site-nav__text small {
+  display: block;
+  font-size: 11px;
+  font-weight: normal;
+  opacity: 1;
 }
 
 /* Nút xem / tải PDF */

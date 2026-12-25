@@ -1,0 +1,487 @@
+/* =========================================================
+   CẤU TRÚC SẢN PHẨM – mọi thứ bấm được: nút, khay so sánh, khung chọn 2 sản phẩm, công tắc
+   Biến màu ở css/structure.css (nạp trước file này).
+
+   .st-btn            nút phụ: viền mảnh
+   .st-btn--main      việc chính: nền màu, có mũi tên trong ô tròn
+   .st-btn--compare   so sánh: xanh dương
+   .st-btn--light     nút trắng trên nền màu đậm
+   ========================================================= */
+.icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+/* ---------- Nút ---------- */
+.st-page .st-btn {
+  --btn: var(--st-main);
+  --btn-dark: var(--st-main-dark);
+  --btn-tint: var(--st-tint);
+  --btn-glow: rgba(0, 106, 106, 0.28);
+  font: inherit;
+  font-weight: bold;
+  line-height: 1.2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 7px 18px;
+  border: 1.5px solid var(--btn);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--btn);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+.st-page .st-btn--compare {
+  --btn: #1f5fbf;
+  --btn-dark: #174a97;
+  --btn-tint: #e6eefa;
+  --btn-glow: rgba(31, 95, 191, 0.28);
+}
+.st-btn .bi__vi {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.2;
+  color: inherit;
+}
+.st-btn__end {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin: 0 -8px 0 4px;
+  border-radius: 50%;
+  background: var(--btn-tint);
+  transition: transform 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+.st-btn__end .icon {
+  width: 17px;
+  height: 17px;
+}
+.st-page .st-btn--main,
+.st-page .st-btn[aria-pressed="true"] {
+  background: var(--btn);
+  color: #fff;
+  box-shadow: 0 4px 12px var(--btn-glow);
+}
+.st-btn--main .st-btn__end {
+  background: rgba(255, 255, 255, 0.2);
+}
+.st-page .st-btn--light {
+  border-color: transparent;
+  color: var(--ink);
+}
+.st-page .st-btn:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) {
+  .st-page .st-btn:not(:disabled):hover {
+    background: var(--btn-tint);
+    box-shadow: 0 8px 20px var(--btn-glow);
+    transform: translateY(-2px);
+  }
+  .st-page .st-btn--main:not(:disabled):hover,
+  .st-page .st-btn[aria-pressed="true"]:hover {
+    background: var(--btn-dark);
+  }
+  .st-page .st-btn:not(:disabled):hover .st-btn__end {
+    background: var(--btn);
+    color: #fff;
+    transform: translateX(4px);
+  }
+  .st-page .st-btn--main:not(:disabled):hover .st-btn__end {
+    background: #fff;
+    color: var(--btn-dark);
+  }
+  .st-page .st-btn:not(:disabled):active {
+    transform: scale(0.97);
+  }
+}
+.st-page .st-btn:disabled {
+  cursor: default;
+}
+.st-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.st-actions--end {
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+.st-quick {
+  display: grid;
+  gap: 10px;
+}
+.st-quick .st-btn {
+  justify-content: flex-start;
+}
+.st-quick .st-btn__end {
+  margin-left: auto;
+}
+.st-quick .st-btn > .icon {
+  color: var(--st-main);
+}
+
+/* ---------- Khay so sánh ở cuối màn hình ---------- */
+.st-tray {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+  padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom));
+  background: #fff;
+  box-shadow: 0 -6px 24px rgba(16, 40, 43, 0.18);
+}
+.st-tray > .st-btn {
+  grid-column: 1 / -1;
+}
+.st-slot {
+  font: inherit;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 60px;
+  padding: 6px 4px 6px 10px;
+  border: 0;
+  border-radius: 12px;
+  background: #e6eefa;
+  color: var(--ink);
+  line-height: 1.2;
+  text-align: left;
+}
+.st-slot b {
+  flex: 1;
+  min-width: 0;
+}
+.st-slot img {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: #fff;
+  object-fit: contain;
+}
+.st-slot__no {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #1f5fbf;
+  color: #fff;
+  font-size: 15px;
+  font-weight: bold;
+}
+.st-slot > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--mute);
+  cursor: pointer;
+}
+.st-slot > button:hover {
+  background: #fff;
+  color: var(--ink);
+}
+.st-slot--empty {
+  border: 2px dashed #1f5fbf;
+  background: #fff;
+  font-weight: bold;
+  cursor: pointer;
+}
+.st-slot--empty:hover {
+  background: #e6eefa;
+}
+
+/* ---------- Khung chọn 2 sản phẩm ---------- */
+.st-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 18px 0;
+  padding-bottom: 4px;
+  overflow-x: auto;
+}
+.st-tab {
+  font: inherit;
+  font-weight: bold;
+  line-height: 1.2;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 6px 12px 6px 8px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.st-tab img {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: #fff;
+  object-fit: contain;
+}
+.st-tab:hover {
+  border-color: #1f5fbf;
+}
+.st-tab[aria-pressed="true"] {
+  border-color: #1f5fbf;
+  background: #1f5fbf;
+  color: #fff;
+}
+.st-tab[aria-pressed="true"] .bi__vi {
+  color: #fff;
+}
+.st-dialog .st-pick__hint {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-weight: bold;
+}
+.st-pick__hint > span:first-child {
+  flex: none;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #e6eefa;
+  color: #1f5fbf;
+}
+.st-picks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.st-pick {
+  font: inherit;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.st-pick:hover {
+  border-color: #1f5fbf;
+  box-shadow: 0 8px 20px rgba(31, 95, 191, 0.18);
+}
+.st-pick[aria-pressed="true"] {
+  border-color: #1f5fbf;
+  background: #e6eefa;
+}
+.st-pick__no {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #e6eefa;
+  color: #1f5fbf;
+  font-weight: bold;
+}
+.st-pick:hover .st-pick__no,
+.st-pick[aria-pressed="true"] .st-pick__no {
+  background: #1f5fbf;
+  color: #fff;
+}
+.st-pick__img {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 104px;
+}
+.st-pick__img img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply; /* nền trắng của ảnh hoà vào nền ô đã chọn */
+}
+.st-pick b {
+  font-size: 18px;
+  line-height: 1.25;
+}
+.st-pick__gap {
+  margin-top: auto;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--st-diff);
+  line-height: 1.35;
+}
+.st-pick__gap .bi__vi {
+  color: #4a4432;
+}
+.st-pick__gap.is-none {
+  background: var(--st-soft);
+}
+
+/* ---------- Cửa sổ so sánh: thanh trên và gợi ý chọn ---------- */
+.st-compare__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin: 12px 0 20px;
+}
+.st-compare__bar p {
+  margin: 0;
+}
+.st-switch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.st-switch input {
+  position: absolute;
+  opacity: 0;
+}
+.st-switch > span:not(.bi) {
+  position: relative;
+  flex: none;
+  width: 50px;
+  height: 28px;
+  border-radius: 14px;
+  background: #7b8d90;
+  transition: background-color 0.18s ease;
+}
+.st-switch > span:not(.bi)::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.18s ease;
+}
+.st-switch input:checked + span {
+  background: #1f5fbf;
+}
+.st-switch input:checked + span::after {
+  transform: translateX(22px);
+}
+.st-switch input:focus-visible + span {
+  outline: 3px solid #3aa3a3;
+  outline-offset: 2px;
+}
+.is-diff-only .st-table tbody:not(.is-diff) {
+  display: none;
+}
+.st-table__name .bi,
+.st-table__name .bi__en,
+.st-table__name .bi__vi {
+  display: inline;
+}
+.st-table__name .bi__vi::before {
+  content: " · ";
+}
+.st-chooses {
+  display: grid;
+  gap: 14px;
+  margin-top: 24px;
+}
+.st-choose {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--st-soft);
+}
+.st-choose h3 {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.3;
+}
+.st-choose ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 20px;
+}
+.st-choose .st-btn {
+  margin-top: auto;
+}
+
+@media (max-width: 760px) {
+  .st-slot img {
+    display: none; /* nhường chỗ cho tên sản phẩm */
+  }
+  .st-tray > .st-btn {
+    justify-content: space-between;
+  }
+}
+@media (min-width: 761px) {
+  .st-quick {
+    grid-template-columns: 1fr 1fr;
+  }
+  .st-tray {
+    grid-template-columns: minmax(0, 320px) minmax(0, 320px) auto;
+    justify-content: center;
+  }
+  .st-tray > .st-btn {
+    grid-column: auto;
+  }
+  .st-tabs {
+    flex-wrap: wrap;
+  }
+  .st-picks {
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  }
+  .st-pick {
+    padding: 16px;
+  }
+  .st-pick__img {
+    height: 130px;
+  }
+  .st-compare__bar > .st-btn {
+    margin-left: auto;
+  }
+  .st-chooses {
+    grid-template-columns: 1fr 1fr;
+  }
+  .st-choose {
+    padding: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-page *,
+  .st-page *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

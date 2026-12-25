@@ -9,6 +9,10 @@
   --cate: #34506e;
   --sub: #0f8a7e;
   --brand: #7b4bb7;
+  /* Màu các ô trên header */
+  --nav-market: #0b7a5f;
+  --nav-posm: #b4540a;
+  --nav-structure: #1f5fbf;
   --gutter: 18px;
 }
 
