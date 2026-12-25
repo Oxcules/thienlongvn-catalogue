@@ -66,7 +66,7 @@ CATALOGUE-WEB/
 ├── image/
 │   ├── products/<mã>.webp      # Ảnh cắt theo mã
 │   └── pages/page-<trang>.webp # Ảnh cả trang catalogue
-├── pdf/                        # Catalogue gốc
+├── pdf/                        # Bản lưu cục bộ (không đưa lên repo) – web mở PDF từ Google Drive
 └── _archive/index.legacy.html  # Bản 1 file cũ (ảnh nhúng base64), giữ để đối chiếu
 ```
 
@@ -78,6 +78,20 @@ CATALOGUE-WEB/
   Mã không có trong catalogue sẽ được liệt kê cảnh báo trên trang.
 - **Thêm nước:** khai báo trong `js/data/markets.js`, copy một file `.html` có sẵn và đổi `data-market`, tạo file `.md` cùng tên.
 - **Thêm ảnh:** đặt ảnh vào `image/products/` và sửa trường `img` của mã trong `js/data/catalogue.js`.
+- **Trang chi tiết (Campuchia):** phần giới thiệu, lưới sản phẩm (nhãn New 2026, không thứ hạng, không biểu đồ), lấy dữ liệu từ `data/cambodia.json`.
+  Cập nhật: mở `tools/build-data.html`, chọn file Excel nội bộ, tải JSON về rồi thay vào `data/`. File Excel không đưa lên repo.
+  Luật và schema xem tại `prompt/_statistics.md`.
+
+## Product structure (cấu trúc sản phẩm)
+
+`structure.html` giúp nhân sự mới học sản phẩm: cây bút gồm gì, phân biệt bi và gel, chọn loại theo nhu cầu khách, so sánh 2 loại cùng nhóm.
+Tiếng Anh ở trên, tiếng Việt ở dưới. Link thẳng 1 sản phẩm: `structure.html#gel`, 1 từ khoá: `structure.html#term-dye`.
+Cách sửa: `prompt/_structured.md` mục 3.11. Nguồn số liệu: `prompt/_makeProduct.md`.
+
+## Mật khẩu trang
+
+Mọi trang hiện màn hình nhập mật khẩu (khoá nhẹ, không phải bảo mật thật).
+Đổi mật khẩu: mở `tools/password.html` → dán mã vào `hash` trong `js/config/access.js`. Chi tiết: `prompt/_structured.md` mục 3.10.
 
 ## Cách dùng
 
