@@ -103,6 +103,8 @@
     return get(KEY) === cfg.hash && !idleTooLong();
   }
 
+
+  // WINDOW LOG NAME
   window.TLAccess = { hash: hash, lock: lock };
 
   // Trang công cụ (tools/password.html) chỉ cần hàm hash, không khoá.
